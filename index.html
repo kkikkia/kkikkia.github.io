@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KKIKKIA — Archivo de contenido IA</title>
 <meta name="description" content="Archivo vivo de imágenes, vídeos y contenido para redes sociales generado con IA.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161513'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%23F3EFE7' text-anchor='middle'%3EK%3C/text%3E%3Ccircle cx='50' cy='14' r='6' fill='%23FF4D24'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,6 +92,24 @@
   details p{white-space:pre-wrap;color:var(--muted);line-height:1.6;font-size:14px}
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:50;font-size:14px}
   .toast.show{opacity:1;transform:translate(-50%,0)}
+  body.locked{overflow:hidden}
+  .lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+  .lock[hidden]{display:none}
+  .lock-card{width:min(460px,100%);background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:38px}
+  .lock-card .brand{font-size:20px}
+  .lock-card h2{font-family:Archivo,sans-serif;font-size:44px;line-height:.95;letter-spacing:-.05em;margin:26px 0 12px;text-transform:uppercase}
+  .lock-card h2 .dot{color:var(--accent)}
+  .lock-card p{color:var(--muted);line-height:1.6;margin:0 0 24px}
+  .lock-card label{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:9px}
+  .lock-card input[type="password"]{width:100%;min-height:54px;border:1px solid var(--line);border-radius:14px;background:#fffdf8;padding:0 16px;font:600 17px Inter,sans-serif;color:var(--ink);outline:none}
+  .lock-card input[type="password"]:focus{border-color:var(--ink)}
+  .remember{display:flex !important;align-items:center;gap:9px;margin:16px 0 22px !important;text-transform:none !important;letter-spacing:0 !important;font-family:Inter,sans-serif !important;font-size:14px !important;color:var(--ink) !important;cursor:pointer}
+  .remember input{width:18px;height:18px;accent-color:var(--ink)}
+  .lock-card .btn{width:100%;min-height:52px;font-size:15px}
+  .lock-card .btn:disabled{opacity:.55;cursor:wait}
+  .lock-error{min-height:22px;color:#c22e12 !important;font-size:14px;margin:14px 0 0 !important}
+  .shake{animation:shake .35s ease}
+  @keyframes shake{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}90%{transform:translateX(2px)}}
   @media (max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-grid{grid-template-columns:1fr}}
   @media (max-width:760px){
     .wrap{width:calc(100% - 28px)} .bar nav a:first-child{display:none}
@@ -102,7 +121,19 @@
   @media (max-width:480px){.grid{grid-template-columns:1fr}.meta h2{font-size:21px}}
 </style>
 </head>
-<body>
+<body class="locked">
+<section class="lock" id="lock" aria-labelledby="lock-title">
+  <form class="lock-card" id="lock-form">
+    <div class="brand">KKIKKIA<sup>®</sup></div>
+    <h2 id="lock-title">Acceso<br>privado<span class="dot">.</span></h2>
+    <p>Este archivo no es público. Introduce la clave para ver las piezas guardadas.</p>
+    <label for="lock-password">Clave</label>
+    <input id="lock-password" type="password" autocomplete="current-password" required autofocus>
+    <label class="remember"><input id="lock-remember" type="checkbox"> Recordar en este dispositivo</label>
+    <button class="btn" id="lock-button" type="submit">Entrar</button>
+    <p class="lock-error" id="lock-error" role="alert"></p>
+  </form>
+</section>
 <header>
   <div class="wrap bar">
     <a class="brand" href="./">KKIKKIA<sup>®</sup></a>
@@ -158,7 +189,7 @@
 <footer>
   <div class="wrap footer-row">
     <span>KKIKKIA® — Archivo personal de contenido IA</span>
-    <span>Repositorio público alojado en GitHub Pages</span>
+    <span>Acceso con clave · Alojado en GitHub Pages</span>
   </div>
 </footer>
 
@@ -308,6 +339,10 @@ document.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click"
   render();
 }));
 
+let catalogLoaded = false;
+function loadCatalog() {
+  if (catalogLoaded) return;
+  catalogLoaded = true;
 fetch("data/catalog.json", {cache:"no-store"})
   .then(r => { if (!r.ok) throw new Error("catalog"); return r.json(); })
   .then(catalog => {
@@ -328,6 +363,55 @@ fetch("data/catalog.json", {cache:"no-store"})
     $("empty-text").textContent = "El catálogo no ha cargado. Recarga la página dentro de unos segundos.";
     $("empty-prompt").hidden = true;
   });
+}
+
+/* Puerta de acceso: la clave no se guarda en el código, solo su huella derivada.
+   Es una barrera para visitantes casuales; GitHub Pages sigue siendo estático. */
+const LOCK_HASH = "874aca59227019226d311af4eb5acb08c22c213b0c1b3958ef0b76ed8b6a13fe";
+const LOCK_KEY = "kkikkia-unlocked-v1";
+async function deriveHash(password) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits(
+    {name:"PBKDF2", salt:enc.encode("kkikkia-v1"), iterations:150000, hash:"SHA-256"}, key, 256);
+  return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function enterArchive() {
+  $("lock").hidden = true;
+  document.body.classList.remove("locked");
+  loadCatalog();
+}
+if (localStorage.getItem(LOCK_KEY) === LOCK_HASH || sessionStorage.getItem(LOCK_KEY) === LOCK_HASH) {
+  enterArchive();
+} else {
+  setTimeout(() => $("lock-password").focus(), 60);
+}
+$("lock-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = $("lock-button");
+  button.disabled = true;
+  button.textContent = "Comprobando…";
+  $("lock-error").textContent = "";
+  try {
+    const hash = await deriveHash($("lock-password").value);
+    if (hash === LOCK_HASH) {
+      const store = $("lock-remember").checked ? localStorage : sessionStorage;
+      store.setItem(LOCK_KEY, LOCK_HASH);
+      enterArchive();
+      return;
+    }
+    $("lock-error").textContent = "Esa clave no es. Prueba otra vez.";
+    $("lock-form").classList.remove("shake");
+    void $("lock-form").offsetWidth;
+    $("lock-form").classList.add("shake");
+    $("lock-password").select();
+  } catch {
+    $("lock-error").textContent = "Tu navegador no pudo comprobar la clave. Recarga la página.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Entrar";
+  }
+});
 </script>
 </body>
 </html>

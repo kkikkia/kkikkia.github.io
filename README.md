@@ -10,7 +10,7 @@ Web pública: https://kkikkia.github.io/
 2. Añadir la pieza al principio de `items` en `data/catalog.json` y actualizar `updated_at`.
 3. Publicar todo en un solo commit para agrupar aprobaciones.
 
-> Este repositorio y la web son públicos. No subir material sensible, privado o de clientes sin publicar. Comprimir los vídeos antes de subirlos: GitHub Pages admite sitios de hasta 1 GB.
+> La web pide una clave al entrar, pero es una barrera visual para visitantes casuales, no un cifrado: este repositorio sigue siendo público y los enlaces directos a archivos o al catálogo se pueden abrir sin pasar por la puerta. No subir material sensible, privado o de clientes sin publicar. Comprimir los vídeos antes de subirlos: GitHub Pages admite sitios de hasta 1 GB.
 
 ## Formato de una pieza
 
