@@ -1,6 +1,153 @@
 {
   "items": [
     {
+      "id": "2026-12-18-pickle-mix-story-01-community",
+      "title": "Encuentra tu gente",
+      "type": "story",
+      "project": "Pickle&Mix",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/pickle-mix-story-01-community.svg",
+      "files": [
+        {
+          "src": "media/2026-12/pickle-mix-story-01-community.svg",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "El pickleball se disfruta más cuando encuentras a tu gente. Descubre clubes, conecta con jugadores y haz comunidad dentro y fuera de la pista.",
+      "hashtags": [
+        "#Pickleball",
+        "#PickleAndMix",
+        "#PickleballCommunity"
+      ],
+      "tags": [
+        "story",
+        "instagram",
+        "pickleball",
+        "social media"
+      ],
+      "prompt": "Story de Instagram Pickle&Mix 9:16, 1080×1920, diseño editorial deportivo con negro, crema y lima eléctrico, tipografía sans serif contundente, ilustración vectorial de pista y equipamiento de pickleball. Concepto: Encuentra tu gente.",
+      "notes": "Story individual 1080×1920 (9:16 real), SVG vectorial. Clubes, jugadores y comunidad. Publicar en secuencia de cinco stories."
+    },
+    {
+      "id": "2026-12-18-pickle-mix-story-02-match",
+      "title": "Tu próximo partido empieza aquí",
+      "type": "story",
+      "project": "Pickle&Mix",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/pickle-mix-story-02-match.svg",
+      "files": [
+        {
+          "src": "media/2026-12/pickle-mix-story-02-match.svg",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "¿Buscas con quién jugar? Pickle&Mix te ayuda a conectar con la comunidad y encontrar tu próximo partido.",
+      "hashtags": [
+        "#PickleballMatch",
+        "#PickleballPlayers",
+        "#PickleAndMix"
+      ],
+      "tags": [
+        "story",
+        "instagram",
+        "pickleball",
+        "social media"
+      ],
+      "prompt": "Story de Instagram Pickle&Mix 9:16, 1080×1920, diseño editorial deportivo con negro, crema y lima eléctrico, tipografía sans serif contundente, ilustración vectorial de pista y equipamiento de pickleball. Concepto: Tu próximo partido empieza aquí.",
+      "notes": "Story individual 1080×1920 (9:16 real), SVG vectorial. Conecta. Organiza. Juega. Publicar en secuencia de cinco stories."
+    },
+    {
+      "id": "2026-12-18-pickle-mix-story-03-minigames",
+      "title": "Mucho más que un partido",
+      "type": "story",
+      "project": "Pickle&Mix",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/pickle-mix-story-03-minigames.svg",
+      "files": [
+        {
+          "src": "media/2026-12/pickle-mix-story-03-minigames.svg",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "Cuando no estás en la pista, sigue jugando. Descubre los minijuegos de Pickle&Mix: Pong, Pickle Pairs, Kitchen Rush y Dink Shot.",
+      "hashtags": [
+        "#PickleballGames",
+        "#Pong",
+        "#PicklePairs",
+        "#PickleAndMix"
+      ],
+      "tags": [
+        "story",
+        "instagram",
+        "pickleball",
+        "social media",
+        "minijuegos"
+      ],
+      "prompt": "Story de Instagram Pickle&Mix 9:16, 1080×1920, diseño editorial deportivo con negro, crema y lima eléctrico, tipografía sans serif contundente, ilustración vectorial de pista y equipamiento de pickleball. Concepto: Mucho más que un partido.",
+      "notes": "Story individual 1080×1920 (9:16 real), SVG vectorial. Pong · Pickle Pairs · Kitchen Rush · Dink Shot. Publicar en secuencia de cinco stories."
+    },
+    {
+      "id": "2026-12-18-pickle-mix-story-04-rankings",
+      "title": "Cada punto cuenta",
+      "type": "story",
+      "project": "Pickle&Mix",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/pickle-mix-story-04-rankings.svg",
+      "files": [
+        {
+          "src": "media/2026-12/pickle-mix-story-04-rankings.svg",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "Sigue tu evolución, participa en rankings y comparte el pique sano con tu comunidad. Cada punto cuenta.",
+      "hashtags": [
+        "#PickleballRanking",
+        "#PickleballCommunity",
+        "#PickleAndMix"
+      ],
+      "tags": [
+        "story",
+        "instagram",
+        "pickleball",
+        "social media"
+      ],
+      "prompt": "Story de Instagram Pickle&Mix 9:16, 1080×1920, diseño editorial deportivo con negro, crema y lima eléctrico, tipografía sans serif contundente, ilustración vectorial de pista y equipamiento de pickleball. Concepto: Cada punto cuenta.",
+      "notes": "Story individual 1080×1920 (9:16 real), SVG vectorial. Juega, progresa y celebra. Publicar en secuencia de cinco stories."
+    },
+    {
+      "id": "2026-12-18-pickle-mix-story-05-join",
+      "title": "Entra en el juego",
+      "type": "story",
+      "project": "Pickle&Mix",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/pickle-mix-story-05-join.svg",
+      "files": [
+        {
+          "src": "media/2026-12/pickle-mix-story-05-join.svg",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "¿Te vienes? Encuentra Pickle&Mix en Instagram y forma parte de una comunidad que vive el pickleball a su manera. @pickleandmixapp",
+      "hashtags": [
+        "#PickleAndMix",
+        "#PickleballCommunity",
+        "#PlayConnectRepeat"
+      ],
+      "tags": [
+        "story",
+        "instagram",
+        "pickleball",
+        "social media"
+      ],
+      "prompt": "Story de Instagram Pickle&Mix 9:16, 1080×1920, diseño editorial deportivo con negro, crema y lima eléctrico, tipografía sans serif contundente, ilustración vectorial de pista y equipamiento de pickleball. Concepto: Entra en el juego.",
+      "notes": "Story individual 1080×1920 (9:16 real), SVG vectorial. @pickleandmixapp Publicar en secuencia de cinco stories."
+    },
+    {
       "id": "2026-12-18-proyecto-personal-fire-goat-2027",
       "title": "Christmas 2027 · Año de la Cabra de Fuego",
       "type": "imagen",
