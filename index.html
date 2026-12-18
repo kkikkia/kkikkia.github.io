@@ -311,12 +311,35 @@ function ratioClass(item) {
   if (item.type === "texto") return "ratio-square";
   return "ratio-post";
 }
+const B64_CACHE = new Map();
+async function b64ObjectUrl(src) {
+  if (!B64_CACHE.has(src)) {
+    B64_CACHE.set(src, fetch(src).then(r => r.text()).then(text => {
+      const binary = atob(text.replace(/\s/g, ""));
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const type = /\.mp4\.b64$/i.test(src) ? "video/mp4" : /\.png\.b64$/i.test(src) ? "image/png" : "image/jpeg";
+      return URL.createObjectURL(new Blob([bytes], {type}));
+    }));
+  }
+  return B64_CACHE.get(src);
+}
+function hydrateB64(root = document) {
+  root.querySelectorAll("[data-b64-src]").forEach(el => {
+    b64ObjectUrl(el.dataset.b64Src).then(url => { el.src = url; }).catch(() => {});
+  });
+  root.querySelectorAll("[data-b64-download]").forEach(el => {
+    b64ObjectUrl(el.dataset.b64Download).then(url => { el.href = url; }).catch(() => {});
+  });
+}
 function mediaHtml(item, detail = false) {
   const src = safeUrl(detail ? coverOf(item) : coverOf(item));
-  const isVideo = /\.(mp4|webm|mov)(\?|#|$)/i.test(src) || ["video","reel"].includes(item.type);
+  const isVideo = /\.(mp4|webm|mov)(\.b64)?(\?|#|$)/i.test(src) || ["video","reel"].includes(item.type);
   if (!src || src === "#") return `<div class="text-cover">${esc(item.title || "Sin título")}</div>`;
-  if (isVideo) return `<video src="${esc(src)}" ${detail ? "controls playsinline" : "muted playsinline preload=\"metadata\""}></video>`;
-  return `<img src="${esc(src)}" alt="${esc(item.title || "")}" loading="lazy">`;
+  const b64 = src.endsWith(".b64") ? ` data-b64-src="${esc(src)}"` : "";
+  const shown = src.endsWith(".b64") ? "data:image/gif;base64,R0lGODlhAQABAAAAACw=" : src;
+  if (isVideo) return `<video src="${esc(shown)}"${b64} ${detail ? "controls playsinline" : "muted playsinline preload=\"metadata\""}></video>`;
+  return `<img src="${esc(shown)}"${b64} alt="${esc(item.title || "")}" loading="lazy">`;
 }
 function filtered() {
   const q = state.query.trim().toLowerCase();
@@ -358,6 +381,7 @@ function render() {
     $("empty-text").textContent = "Pídeme una imagen, un vídeo o una pieza para redes sociales y la publicaré aquí, con su copy, sus hashtags y el archivo listo para descargar.";
   }
   document.querySelectorAll(".card").forEach(card => card.addEventListener("click", () => openDetail(card.dataset.id, true)));
+  hydrateB64($("grid"));
 }
 function toast(message) {
   const el = $("toast"); el.textContent = message; el.classList.add("show");
@@ -377,9 +401,13 @@ function openDetail(id, pushUrl = false) {
   const tags = [...(item.tags || []), ...(item.hashtags || [])];
   $("detail-tags").innerHTML = tags.map(tag => `<span class="tag">${esc(tag)}</span>`).join("");
   const files = item.files || [];
-  $("detail-actions").innerHTML = files.map((file, i) =>
-    `<a class="btn ${i ? "secondary" : ""}" href="${esc(safeUrl(file.src))}" download>Descargar${files.length > 1 ? " " + (i + 1) : ""}</a>`
-  ).join("") + (item.caption || (item.hashtags || []).length
+  $("detail-actions").innerHTML = files.map((file, i) => {
+    const src = safeUrl(file.src);
+    const isB64 = src.endsWith(".b64");
+    const name = src.split("/").pop().replace(/\.b64$/, "");
+    return `<a class="btn ${i ? "secondary" : ""}" href="${isB64 ? "#" : esc(src)}"${isB64 ? ` data-b64-download="${esc(src)}"` : ""} download="${esc(name)}">Descargar${files.length > 1 ? " " + (i + 1) : ""}</a>`;
+  }).join("");
+  hydrateB64($("detail")); + (item.caption || (item.hashtags || []).length
     ? `<button class="btn secondary" id="copy-caption">Copiar copy + hashtags</button>` : "");
   const copyBtn = $("copy-caption");
   if (copyBtn) copyBtn.addEventListener("click", () =>
