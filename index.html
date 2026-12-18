@@ -86,7 +86,6 @@
   .empty .asterisk{font-family:Archivo,sans-serif;font-size:64px;line-height:1;color:var(--accent)}
   .empty h2{font-family:Archivo,sans-serif;font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;margin:14px 0 10px}
   .empty p{color:var(--muted);max-width:620px;margin:0 auto;line-height:1.6}
-  .prompt{display:inline-block;margin-top:24px;background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 18px;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.5;text-align:left}
   footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:13px}
   .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   dialog{border:0;border-radius:24px;padding:0;width:min(1080px,calc(100% - 28px));max-height:calc(100dvh - 28px);background:var(--panel);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.28)}
@@ -158,7 +157,6 @@
     <nav>
       <a href="#proyectos">Proyectos</a>
       <a href="#archivo">Archivo</a>
-      <a href="https://github.com/kkikkia/kkikkia.github.io" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </div>
 </header>
@@ -212,7 +210,6 @@
     <div class="asterisk">*</div>
     <h2 id="empty-title">Todavía no hay piezas</h2>
     <p id="empty-text">Pídeme una imagen, un vídeo o una pieza para redes sociales y la publicaré aquí, con su copy, sus hashtags y el archivo listo para descargar.</p>
-    <div class="prompt" id="empty-prompt">“Demna, hazme una story para Pickle&amp;Mix<br>y súbela a KKIKKIA.”</div>
   </section>
 </main>
 
@@ -353,16 +350,12 @@ function render() {
   if (isEmpty && state.project && !state.items.some(i => i.project === state.project)) {
     $("empty-title").textContent = `Aún no hay piezas de ${state.project}`;
     $("empty-text").textContent = "Este proyecto ya tiene su sitio en el archivo. Pídeme la primera pieza y aparecerá aquí, dentro de su carpeta.";
-    $("empty-prompt").innerHTML = `“Demna, hazme una pieza para ${esc(state.project)}<br>y súbela a KKIKKIA.”`;
-    $("empty-prompt").hidden = false;
   } else if (isEmpty && state.items.length) {
     $("empty-title").textContent = "Nada con esos filtros";
     $("empty-text").textContent = "Prueba con otra búsqueda o limpia los filtros para volver a ver todo el archivo.";
-    $("empty-prompt").hidden = true;
   } else if (isEmpty) {
     $("empty-title").textContent = "Todavía no hay piezas";
     $("empty-text").textContent = "Pídeme una imagen, un vídeo o una pieza para redes sociales y la publicaré aquí, con su copy, sus hashtags y el archivo listo para descargar.";
-    $("empty-prompt").hidden = false;
   }
   document.querySelectorAll(".card").forEach(card => card.addEventListener("click", () => openDetail(card.dataset.id, true)));
 }
@@ -451,7 +444,6 @@ fetch("data/catalog.json", {cache:"no-store"})
     $("empty").hidden = false;
     $("empty-title").textContent = "Archivo no disponible";
     $("empty-text").textContent = "El catálogo no ha cargado. Recarga la página dentro de unos segundos.";
-    $("empty-prompt").hidden = true;
   });
 }
 
