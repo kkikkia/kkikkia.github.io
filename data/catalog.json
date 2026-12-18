@@ -1,6 +1,151 @@
 {
   "items": [
     {
+      "id": "2026-12-18-rolashes-tu-mirada-protagonista",
+      "title": "Tu mirada, protagonista",
+      "type": "imagen",
+      "project": "RoLashes",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/rolashes-feed-tu-mirada-protagonista.jpg.b64",
+      "files": [
+        {
+          "src": "media/2026-12/rolashes-feed-tu-mirada-protagonista.jpg.b64",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "Primera puesta y ya no hay vuelta atrás. ✨\n\nPestañas diseñadas para tu ojo, tu ritmo y tu manera de mirarte al espejo.\n\nReserva tu cita y que tu mirada sea la protagonista.",
+      "hashtags": [
+        "#ExtensionesDePestañas",
+        "#PestañasMálaga",
+        "#Mirada",
+        "#RoLashes"
+      ],
+      "tags": [
+        "feed",
+        "primera puesta",
+        "extensiones"
+      ],
+      "prompt": "Feed 4:5 RoLashes editorial cálido: beige/crema, burdeos, serif display, foto real de ojos/pestañas y destello de cuatro puntas.",
+      "notes": "Feed 4:5 editorial beige/burdeos con foto de mirada y serif display."
+    },
+    {
+      "id": "2026-12-18-rolashes-del-natural-al-volumen-6d",
+      "title": "Del natural al volumen 6D",
+      "type": "imagen",
+      "project": "RoLashes",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/rolashes-feed-del-natural-al-volumen-6d.jpg.b64",
+      "files": [
+        {
+          "src": "media/2026-12/rolashes-feed-del-natural-al-volumen-6d.jpg.b64",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "¿Natural, con un punto más o volumen 6D sin pedir perdón? 😌\n\nTú eliges la intensidad, nosotras nos encargamos de que te quede de escándalo.\n\nCuéntanos qué efecto buscas y te asesoramos.",
+      "hashtags": [
+        "#Volumen6D",
+        "#PestañasMálaga",
+        "#LashArtist",
+        "#RoLashes"
+      ],
+      "tags": [
+        "feed",
+        "volúmenes",
+        "6D"
+      ],
+      "prompt": "Feed 4:5 RoLashes editorial cálido: beige/crema, burdeos, serif display, foto real de ojos/pestañas y destello de cuatro puntas.",
+      "notes": "Feed 4:5 crema con macro de ojo cerrado y volumen."
+    },
+    {
+      "id": "2026-12-18-rolashes-cuida-tus-pestanas",
+      "title": "Cuida tus pestañas",
+      "type": "imagen",
+      "project": "RoLashes",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/rolashes-feed-cuida-tus-pestanas.jpg.b64",
+      "files": [
+        {
+          "src": "media/2026-12/rolashes-feed-cuida-tus-pestanas.jpg.b64",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "Tus pestañas también necesitan su rutina. 🤎\n\nCepíllalas a diario, evita productos con aceite y no te las frotes. Pequeños gestos, rellenos mucho más bonitos.\n\nGuárdalo para tenerlo siempre a mano.",
+      "hashtags": [
+        "#CuidadosPestañas",
+        "#ExtensionesDePestañas",
+        "#PestañasMálaga",
+        "#RoLashes"
+      ],
+      "tags": [
+        "feed",
+        "cuidados",
+        "consejos"
+      ],
+      "prompt": "Feed 4:5 RoLashes editorial cálido: beige/crema, burdeos, serif display, foto real de ojos/pestañas y destello de cuatro puntas.",
+      "notes": "Feed 4:5 beige con foto de cepillado con goupillón."
+    },
+    {
+      "id": "2026-12-18-rolashes-cejas-que-enmarcan",
+      "title": "Cejas que enmarcan",
+      "type": "imagen",
+      "project": "RoLashes",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/rolashes-feed-cejas-que-enmarcan.jpg.b64",
+      "files": [
+        {
+          "src": "media/2026-12/rolashes-feed-cejas-que-enmarcan.jpg.b64",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "Unas cejas bien trabajadas cambian toda la mirada. ✨\n\nDiseño y laminado para enmarcar tu ojo sin perder naturalidad.\n\nReserva tu cita de cejas y mirada.",
+      "hashtags": [
+        "#CejasMálaga",
+        "#LaminadoDeCejas",
+        "#Mirada",
+        "#RoLashes"
+      ],
+      "tags": [
+        "feed",
+        "cejas",
+        "laminado"
+      ],
+      "prompt": "Feed 4:5 RoLashes editorial cálido: beige/crema, burdeos, serif display, foto real de ojos/pestañas y destello de cuatro puntas.",
+      "notes": "Feed 4:5 granate/crema con foto de ceja laminada."
+    },
+    {
+      "id": "2026-12-18-rolashes-fidelidad",
+      "title": "Tu fidelidad tiene premio",
+      "type": "imagen",
+      "project": "RoLashes",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/rolashes-feed-fidelidad.jpg.b64",
+      "files": [
+        {
+          "src": "media/2026-12/rolashes-feed-fidelidad.jpg.b64",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "Gracias por confiar en mí. 🤎\n\nCon tu tarjeta de fidelidad, en tu décimo servicio tienes un 15% de descuento.\n\nPorque volver también merece premio.",
+      "hashtags": [
+        "#Fidelidad",
+        "#PestañasMálaga",
+        "#EstudioDeBelleza",
+        "#RoLashes"
+      ],
+      "tags": [
+        "feed",
+        "fidelidad",
+        "descuento"
+      ],
+      "prompt": "Feed 4:5 RoLashes editorial cálido: beige/crema, burdeos, serif display, foto real de ojos/pestañas y destello de cuatro puntas.",
+      "notes": "Feed 4:5 gráfico crema/burdeos con sello -15% y diez puntos de fidelidad."
+    },
+    {
       "id": "2026-12-18-pickle-story-quedada-este-finde",
       "title": "¿Quedada este finde?",
       "type": "story",
