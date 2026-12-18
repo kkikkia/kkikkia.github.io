@@ -253,6 +253,7 @@ const PROJECTS = [
   {name:"PAW Estética", initials:"PAW", description:"Uñas, cejas y estética", bg:"#f6dfdc", fg:"#2b1d1f", accent:"#c96f7b", onAccent:"#ffffff"},
   {name:"RoLashes", initials:"RO", description:"Pestañas y belleza", bg:"#1c1a17", fg:"#f3efe7", accent:"#c9a227", onAccent:"#161513"},
   {name:"Pickle&Mix", initials:"P&M", description:"Pickleball y comunidad", bg:"#12325e", fg:"#fbf8f1", accent:"#d4f53c", onAccent:"#12325e"},
+  {name:"Proyecto Personal", initials:"PP", description:"Diseño personal e imprimible", bg:"#f4efe6", fg:"#141310", accent:"#e30613", onAccent:"#ffffff"},
   {name:"Otros Proyectos", initials:"+", description:"Todo lo demás", bg:"#e9e2d0", fg:"#161513", accent:"#ff4d24", onAccent:"#ffffff"}
 ];
 let projectCatalog = [...PROJECTS];
@@ -318,7 +319,7 @@ async function b64ObjectUrl(src) {
       const binary = atob(text.replace(/\s/g, ""));
       const bytes = new Uint8Array(binary.length);
       for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      const type = /\.mp4\.b64$/i.test(src) ? "video/mp4" : /\.png\.b64$/i.test(src) ? "image/png" : "image/jpeg";
+      const type = /\.mp4\.b64$/i.test(src) ? "video/mp4" : /\.pdf\.b64$/i.test(src) ? "application/pdf" : /\.png\.b64$/i.test(src) ? "image/png" : "image/jpeg";
       return URL.createObjectURL(new Blob([bytes], {type}));
     }));
   }
@@ -405,7 +406,8 @@ function openDetail(id, pushUrl = false) {
     const src = safeUrl(file.src);
     const isB64 = src.endsWith(".b64");
     const name = src.split("/").pop().replace(/\.b64$/, "");
-    return `<a class="btn ${i ? "secondary" : ""}" href="${isB64 ? "#" : esc(src)}"${isB64 ? ` data-b64-download="${esc(src)}"` : ""} download="${esc(name)}">Descargar${files.length > 1 ? " " + (i + 1) : ""}</a>`;
+    const ext = (name.split(".").pop() || "").toUpperCase();
+    return `<a class="btn ${i ? "secondary" : ""}" href="${isB64 ? "#" : esc(src)}"${isB64 ? ` data-b64-download="${esc(src)}"` : ""} download="${esc(name)}">Descargar${files.length > 1 ? " " + ext : ""}</a>`;
   }).join("");
   hydrateB64($("detail")); + (item.caption || (item.hashtags || []).length
     ? `<button class="btn secondary" id="copy-caption">Copiar copy + hashtags</button>` : "");
