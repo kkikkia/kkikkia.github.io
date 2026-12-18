@@ -1,6 +1,152 @@
 {
   "items": [
     {
+      "id": "2026-12-18-pickle-story-quedada-este-finde",
+      "title": "¿Quedada este finde?",
+      "type": "story",
+      "project": "Pickle&Mix",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/pickle-story-quedada-este-finde.jpg.b64",
+      "files": [
+        {
+          "src": "media/2026-12/pickle-story-quedada-este-finde.jpg.b64",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "¿Quedada este finde? 🏓 Organiza tu partido en Pickle&Mix y a jugar.",
+      "hashtags": [
+        "#PickleballEspaña",
+        "#PickleAndMix",
+        "#QuedadaPickleball",
+        "#JuegaPickleball"
+      ],
+      "tags": [
+        "story",
+        "plataforma",
+        "quedada"
+      ],
+      "prompt": "Story 9:16 Pickle&Mix cartoon minimalista con gama corporativa marino/lima/coral/crema/azul cielo, pelota con agujeros regulares y texto con aire.",
+      "notes": "Story 9:16 crema: pista cartoon, pala coral y pelota lima. Añadir sticker de enlace a pickleandmix.github.io al publicarla."
+    },
+    {
+      "id": "2026-12-18-pickle-story-parejas-rotatorias",
+      "title": "Cambia de pareja. Suma puntos.",
+      "type": "story",
+      "project": "Pickle&Mix",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/pickle-story-parejas-rotatorias.jpg.b64",
+      "files": [
+        {
+          "src": "media/2026-12/pickle-story-parejas-rotatorias.jpg.b64",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "Parejas rotatorias: cambia de pareja en cada partido y suma puntos para tu ranking individual. 🔄",
+      "hashtags": [
+        "#PickleballEspaña",
+        "#RankingPickleball",
+        "#ParejasRotatorias",
+        "#PickleAndMix"
+      ],
+      "tags": [
+        "story",
+        "parejas rotatorias",
+        "ranking individual"
+      ],
+      "prompt": "Story 9:16 Pickle&Mix cartoon minimalista con gama corporativa marino/lima/coral/crema/azul cielo, pelota con agujeros regulares y texto con aire.",
+      "notes": "Story 9:16 marino: cuatro jugadores rotando alrededor de la pelota. Añadir sticker de enlace al publicarla."
+    },
+    {
+      "id": "2026-12-18-pickle-story-que-es-la-kitchen",
+      "title": "¿Qué es la kitchen?",
+      "type": "story",
+      "project": "Pickle&Mix",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/pickle-story-que-es-la-kitchen.jpg.b64",
+      "files": [
+        {
+          "src": "media/2026-12/pickle-story-que-es-la-kitchen.jpg.b64",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "La kitchen es la zona de no volea junto a la red: dentro de ella no puedes volear. Guárdalo para tu próximo partido. 📌",
+      "hashtags": [
+        "#AprendePickleball",
+        "#Kitchen",
+        "#ReglasPickleball",
+        "#PickleballEspaña"
+      ],
+      "tags": [
+        "story",
+        "aprende",
+        "reglas",
+        "kitchen"
+      ],
+      "prompt": "Story 9:16 Pickle&Mix cartoon minimalista con gama corporativa marino/lima/coral/crema/azul cielo, pelota con agujeros regulares y texto con aire.",
+      "notes": "Story 9:16 lima: pista cenital con la kitchen en coral junto a la red."
+    },
+    {
+      "id": "2026-12-18-pickle-story-tu-pareja-tu-ranking",
+      "title": "Tu pareja. Tu ranking.",
+      "type": "story",
+      "project": "Pickle&Mix",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/pickle-story-tu-pareja-tu-ranking.jpg.b64",
+      "files": [
+        {
+          "src": "media/2026-12/pickle-story-tu-pareja-tu-ranking.jpg.b64",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "Parejas fijas: grupos, eliminatorias y ranking por pareja. Tú y tu pareja contra el mundo. 🏆",
+      "hashtags": [
+        "#ParejasFijas",
+        "#RankingPorPareja",
+        "#PickleballEspaña",
+        "#PickleAndMix"
+      ],
+      "tags": [
+        "story",
+        "parejas fijas",
+        "ranking por pareja"
+      ],
+      "prompt": "Story 9:16 Pickle&Mix cartoon minimalista con gama corporativa marino/lima/coral/crema/azul cielo, pelota con agujeros regulares y texto con aire.",
+      "notes": "Story 9:16 azul cielo: dos palas y pelota. Añadir sticker de enlace al publicarla."
+    },
+    {
+      "id": "2026-12-18-pickle-story-encuentra-tu-club",
+      "title": "Encuentra tu club.",
+      "type": "story",
+      "project": "Pickle&Mix",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/pickle-story-encuentra-tu-club.jpg.b64",
+      "files": [
+        {
+          "src": "media/2026-12/pickle-story-encuentra-tu-club.jpg.b64",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "Clubes, amigos y minijuegos en un solo sitio. Encuentra tu club y únete a la comunidad. 📍",
+      "hashtags": [
+        "#ComunidadPickleball",
+        "#ClubesPickleball",
+        "#PickleballEspaña",
+        "#PickleAndMix"
+      ],
+      "tags": [
+        "story",
+        "comunidad",
+        "clubes"
+      ],
+      "prompt": "Story 9:16 Pickle&Mix cartoon minimalista con gama corporativa marino/lima/coral/crema/azul cielo, pelota con agujeros regulares y texto con aire.",
+      "notes": "Story 9:16 coral: pin de ubicación con pelota lima. Añadir sticker de enlace al publicarla."
+    },
+    {
       "id": "2026-12-18-pickle-mix-story-01-community",
       "title": "Encuentra tu gente",
       "type": "story",
