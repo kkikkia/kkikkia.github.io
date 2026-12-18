@@ -4,6 +4,17 @@ Archivo personal de contenido generado con IA: imágenes, vídeos, reels, storie
 
 Web pública: https://kkikkia.github.io/
 
+## Proyectos
+
+El archivo se organiza por proyectos, cada uno con su tarjeta y su filtro en la web:
+
+- **PAW Estética**
+- **RoLashes**
+- **Pickle&Mix**
+- **Otros Proyectos**
+
+Cada pieza lleva uno de estos nombres exactos en su campo `project`. Si aparece un proyecto nuevo, se añade a `projects` en `data/catalog.json` y tendrá su propia tarjeta.
+
 ## Cómo se añade una pieza
 
 1. Guardar los archivos en `media/AAAA-MM/` con un nombre corto en minúsculas y guiones, por ejemplo `media/2026-12/pickle-parejas-fijas-story.png`.
