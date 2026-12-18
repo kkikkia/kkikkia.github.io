@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161513'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%23F3EFE7' text-anchor='middle'%3EK%3C/text%3E%3Ccircle cx='50' cy='14' r='6' fill='%23FF4D24'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#f3efe7; --panel:#fbf8f1; --ink:#161513; --muted:#6f6a61;
@@ -52,7 +52,7 @@
   .project-card.active{box-shadow:inset 0 0 0 2px var(--project-fg)}
   .monogram{width:56px;height:56px;border-radius:17px;background:var(--project-accent);color:var(--project-on-accent);
     display:flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.03em;font-size:17px;margin-bottom:18px}
-  .project-card h3{font-family:Archivo,sans-serif;font-size:22px;line-height:1.05;letter-spacing:-.03em;margin:0 0 7px}
+  .project-card h3{font-family:var(--project-title-font,Archivo),sans-serif;font-size:22px;line-height:1.05;letter-spacing:-.03em;margin:0 0 7px}
   .project-card p{margin:0;font-size:13px;line-height:1.45;opacity:.72}
   .project-card .go{margin-top:auto;padding-top:20px;font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;display:flex;justify-content:space-between;width:100%}
   .project-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
@@ -250,8 +250,8 @@ const TYPES = [
 ];
 const TYPE_LABEL = Object.fromEntries(TYPES.slice(1));
 const PROJECTS = [
-  {name:"PAW Estética", initials:"PAW", description:"Uñas, cejas y estética", bg:"#f6dfdc", fg:"#2b1d1f", accent:"#c96f7b", onAccent:"#ffffff"},
-  {name:"RoLashes", initials:"RO", description:"Pestañas y belleza", bg:"#1c1a17", fg:"#f3efe7", accent:"#c9a227", onAccent:"#161513"},
+  {name:"PAW Estética", initials:"PAW", description:"Uñas, cejas y estética", bg:"linear-gradient(135deg,#c8daee,#d7d1e7 48%,#e9ccd7)", fg:"#381016", accent:"#d92f36", onAccent:"#ffffff"},
+  {name:"RoLashes", initials:"RO", description:"Pestañas y belleza", bg:"linear-gradient(160deg,#efe2d1,#dec9b4)", fg:"#4a0e18", accent:"#8e1f36", onAccent:"#efe2d1", titleFont:"'Playfair Display',Georgia,serif"},
   {name:"Pickle&Mix", initials:"P&M", description:"Pickleball y comunidad", bg:"#12325e", fg:"#fbf8f1", accent:"#d4f53c", onAccent:"#12325e"},
   {name:"Proyecto Personal", initials:"PP", description:"Diseño personal e imprimible", bg:"#f4efe6", fg:"#141310", accent:"#e30613", onAccent:"#ffffff"},
   {name:"Otros Proyectos", initials:"+", description:"Todo lo demás", bg:"#e9e2d0", fg:"#161513", accent:"#ff4d24", onAccent:"#ffffff"}
@@ -270,7 +270,7 @@ function renderProjects() {
     const count = project.name ? state.items.filter(i => i.project === project.name).length : state.items.length;
     const active = state.project === project.name;
     return `<button class="project-card ${active ? "active" : ""}" data-project="${esc(project.name)}"
-      style="--project-bg:${esc(project.bg)};--project-fg:${esc(project.fg)};--project-accent:${esc(project.accent)};--project-on-accent:${esc(project.onAccent)}"
+      style="--project-bg:${esc(project.bg)};--project-fg:${esc(project.fg)};--project-accent:${esc(project.accent)};--project-on-accent:${esc(project.onAccent)}${project.titleFont ? `;--project-title-font:${esc(project.titleFont)}` : ""}"
       aria-pressed="${active}">
       <span class="monogram">${esc(project.initials)}</span>
       <h3>${esc(project.label)}</h3>
