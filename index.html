@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KKIKKIA — Archivo de contenido IA</title>
+<meta name="description" content="Archivo vivo de imágenes, vídeos y contenido para redes sociales generado con IA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161513'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%23F3EFE7' text-anchor='middle'%3EK%3C/text%3E%3Ccircle cx='50' cy='14' r='6' fill='%23FF4D24'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3efe7; --panel:#fbf8f1; --ink:#161513; --muted:#6f6a61;
+    --line:#d8d1c3; --accent:#ff4d24; --lime:#c8f169; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{width:min(1440px,100% - 40px);margin-inline:auto}
+  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+  .brand{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.04em;font-size:22px;text-decoration:none}
+  .brand sup{color:var(--accent);font-size:.55em}
+  .bar nav{display:flex;gap:22px;font-family:"JetBrains Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+  .bar nav a{text-decoration:none;color:var(--muted)}
+  .bar nav a:hover{color:var(--ink)}
+  .hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  h1{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.065em;line-height:.82;font-size:clamp(76px,14vw,208px);margin:18px 0 24px;text-transform:uppercase}
+  h1 .ia{color:transparent;-webkit-text-stroke:2px var(--ink)}
+  h1 .dot{color:var(--accent)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.6fr);gap:40px;align-items:end}
+  .lede{font-size:clamp(20px,2.4vw,32px);line-height:1.25;letter-spacing:-.02em;max-width:760px;margin:0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+  .stat{padding:18px}
+  .stat + .stat{border-left:1px solid var(--line)}
+  .stat b{display:block;font-family:Archivo,sans-serif;font-size:30px;letter-spacing:-.04em}
+  .stat span{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .toolbar{position:sticky;top:57px;z-index:15;padding:18px 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px)}
+  .toolbar-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .search{flex:1 1 280px;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 18px;min-height:48px}
+  .search input{border:0;outline:0;background:transparent;width:100%;font:inherit;color:var(--ink)}
+  select{min-height:48px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);padding:0 16px;font:inherit}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 15px;font:600 13px Inter,sans-serif;cursor:pointer}
+  .chip:hover{border-color:var(--ink)}
+  .chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  main{padding:10px 0 80px}
+  .count{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:14px 0 20px}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .18s ease,border-color .18s ease;text-align:left;padding:0;color:inherit;font:inherit;width:100%}
+  .card:hover{transform:translateY(-3px);border-color:var(--ink)}
+  .thumb{position:relative;background:#e7e0d1;overflow:hidden}
+  .thumb.ratio-post{aspect-ratio:4/5}.thumb.ratio-vertical{aspect-ratio:9/14}.thumb.ratio-wide{aspect-ratio:16/10}.thumb.ratio-square{aspect-ratio:1}
+  .thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .text-cover{height:100%;padding:24px;display:flex;align-items:flex-end;font-family:Archivo,sans-serif;font-weight:800;font-size:28px;line-height:1.05;letter-spacing:-.03em;background:var(--lime)}
+  .badge{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 10px;font-family:"JetBrains Mono",monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+  .badge.status{background:var(--bg);color:var(--ink);left:auto;right:12px}
+  .meta{padding:16px}
+  .meta h2{font-family:Archivo,sans-serif;font-size:19px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+  .meta p{margin:0;color:var(--muted);font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .meta-row{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .empty{border:1.5px dashed #b9b09d;border-radius:24px;padding:56px 28px;text-align:center;background:color-mix(in srgb,var(--panel) 65%,transparent)}
+  .empty .asterisk{font-family:Archivo,sans-serif;font-size:64px;line-height:1;color:var(--accent)}
+  .empty h2{font-family:Archivo,sans-serif;font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;margin:14px 0 10px}
+  .empty p{color:var(--muted);max-width:620px;margin:0 auto;line-height:1.6}
+  .prompt{display:inline-block;margin-top:24px;background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 18px;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.5;text-align:left}
+  footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:13px}
+  .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  dialog{border:0;border-radius:24px;padding:0;width:min(1080px,calc(100% - 28px));max-height:calc(100dvh - 28px);background:var(--panel);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.28)}
+  dialog::backdrop{background:rgba(22,21,19,.68);backdrop-filter:blur(6px)}
+  .dialog-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);max-height:calc(100dvh - 28px)}
+  .dialog-media{background:#e7e0d1;min-height:320px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .dialog-media img,.dialog-media video{width:100%;height:100%;max-height:calc(100dvh - 28px);object-fit:contain;display:block}
+  .dialog-body{padding:28px;overflow:auto}
+  .dialog-top{display:flex;justify-content:space-between;gap:16px;align-items:start}
+  .dialog-body h2{font-family:Archivo,sans-serif;font-size:34px;line-height:1.02;letter-spacing:-.04em;margin:8px 0 14px}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  .close{border:1px solid var(--line);background:transparent;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer;flex:none}
+  .caption{white-space:pre-wrap;line-height:1.65;color:#3d3a34}
+  .tags{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}
+  .tag{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 17px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;font:600 14px Inter,sans-serif;cursor:pointer}
+  .btn.secondary{background:transparent;color:var(--ink)}
+  details{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+  summary{cursor:pointer;font-weight:600}
+  details p{white-space:pre-wrap;color:var(--muted);line-height:1.6;font-size:14px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:50;font-size:14px}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-grid{grid-template-columns:1fr}}
+  @media (max-width:760px){
+    .wrap{width:calc(100% - 28px)} .bar nav a:first-child{display:none}
+    .hero{padding-top:42px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .toolbar{top:53px}.dialog-grid{grid-template-columns:1fr;overflow:auto}.dialog-media{min-height:240px}
+    .dialog-media img,.dialog-media video{max-height:52dvh}.dialog-body{overflow:visible}
+    .stats{grid-template-columns:repeat(3,1fr)} .stat{padding:14px}.stat b{font-size:24px}
+  }
+  @media (max-width:480px){.grid{grid-template-columns:1fr}.meta h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./">KKIKKIA<sup>®</sup></a>
+    <nav>
+      <a href="#archivo">Archivo</a>
+      <a href="https://github.com/kkikkia/kkikkia.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Drive de contenido · Generado con IA</div>
+    <h1>KKIKK<span class="ia">IA</span><span class="dot">.</span></h1>
+    <div class="hero-grid">
+      <p class="lede">Imágenes, vídeos, carruseles, stories y textos para redes sociales, guardados y ordenados en un solo archivo.</p>
+      <div class="stats" aria-label="Resumen del archivo">
+        <div class="stat"><b id="stat-items">—</b><span>Piezas</span></div>
+        <div class="stat"><b id="stat-projects">—</b><span>Proyectos</span></div>
+        <div class="stat"><b id="stat-updated">—</b><span>Actualizado</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toolbar" id="archivo">
+  <div class="wrap">
+    <div class="toolbar-row">
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar por título, proyecto, etiqueta o texto…"></label>
+      <select id="project" aria-label="Filtrar por proyecto"><option value="">Todos los proyectos</option></select>
+      <select id="status" aria-label="Filtrar por estado">
+        <option value="">Todos los estados</option>
+        <option value="borrador">Borrador</option>
+        <option value="aprobado">Aprobado</option>
+        <option value="publicado">Publicado</option>
+      </select>
+    </div>
+    <div class="chips" id="type-chips" aria-label="Filtrar por tipo"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="count" id="count">Cargando archivo…</p>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <section class="empty" id="empty" hidden>
+    <div class="asterisk">*</div>
+    <h2 id="empty-title">Todavía no hay piezas</h2>
+    <p id="empty-text">Pídeme una imagen, un vídeo o una pieza para redes sociales y la publicaré aquí, con su copy, sus hashtags y el archivo listo para descargar.</p>
+    <div class="prompt" id="empty-prompt">“Demna, hazme una story para Pickle&amp;Mix<br>y súbela a KKIKKIA.”</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>KKIKKIA® — Archivo personal de contenido IA</span>
+    <span>Repositorio público alojado en GitHub Pages</span>
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="dialog-grid">
+    <div class="dialog-media" id="detail-media"></div>
+    <div class="dialog-body">
+      <div class="dialog-top">
+        <div>
+          <div class="kicker" id="detail-kicker"></div>
+          <h2 id="detail-title"></h2>
+        </div>
+        <button class="close" id="close" aria-label="Cerrar">×</button>
+      </div>
+      <p class="caption" id="detail-caption"></p>
+      <div class="tags" id="detail-tags"></div>
+      <div class="actions" id="detail-actions"></div>
+      <details id="detail-prompt-wrap">
+        <summary>Prompt y notas</summary>
+        <p id="detail-prompt"></p>
+      </details>
+    </div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const TYPES = [
+  ["", "Todo"], ["imagen", "Imágenes"], ["video", "Vídeos"], ["reel", "Reels"],
+  ["story", "Stories"], ["carrusel", "Carruseles"], ["texto", "Textos"]
+];
+const TYPE_LABEL = Object.fromEntries(TYPES.slice(1));
+const state = { items: [], type: "", query: "", project: "", status: "" };
+const $ = (id) => document.getElementById(id);
+const esc = (value = "") => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = (url = "") => /^(https:\/\/|\.\/|\/|[a-z0-9_-]+\/)/i.test(url) ? url : "#";
+const fmtDate = (value) => {
+  if (!value) return "—";
+  const d = new Date(value + (value.length === 10 ? "T12:00:00" : ""));
+  return Number.isNaN(d) ? value : d.toLocaleDateString("es-ES", {day:"2-digit", month:"short", year:"numeric"});
+};
+
+function coverOf(item) {
+  if (item.cover) return item.cover;
+  const file = (item.files || []).find(f => ["imagen","video"].includes(f.kind)) || (item.files || [])[0];
+  return file ? file.src : "";
+}
+function ratioClass(item) {
+  if (["story","reel"].includes(item.type)) return "ratio-vertical";
+  if (item.type === "video") return "ratio-wide";
+  if (item.type === "texto") return "ratio-square";
+  return "ratio-post";
+}
+function mediaHtml(item, detail = false) {
+  const src = safeUrl(detail ? coverOf(item) : coverOf(item));
+  const isVideo = /\.(mp4|webm|mov)(\?|#|$)/i.test(src) || ["video","reel"].includes(item.type);
+  if (!src || src === "#") return `<div class="text-cover">${esc(item.title || "Sin título")}</div>`;
+  if (isVideo) return `<video src="${esc(src)}" ${detail ? "controls playsinline" : "muted playsinline preload=\"metadata\""}></video>`;
+  return `<img src="${esc(src)}" alt="${esc(item.title || "")}" loading="lazy">`;
+}
+function filtered() {
+  const q = state.query.trim().toLowerCase();
+  return state.items.filter(item => {
+    const haystack = [item.title,item.project,item.caption,item.prompt,(item.tags||[]).join(" "),(item.hashtags||[]).join(" ")].join(" ").toLowerCase();
+    return (!state.type || item.type === state.type)
+      && (!state.project || item.project === state.project)
+      && (!state.status || item.status === state.status)
+      && (!q || haystack.includes(q));
+  }).sort((a,b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+}
+function render() {
+  const items = filtered();
+  $("count").textContent = items.length === 1 ? "1 pieza" : `${items.length} piezas`;
+  $("grid").innerHTML = items.map(item => `
+    <button class="card" data-id="${esc(item.id)}" aria-label="Abrir ${esc(item.title || "pieza")}">
+      <span class="thumb ${ratioClass(item)}">
+        ${mediaHtml(item)}
+        <span class="badge">${esc(TYPE_LABEL[item.type] || item.type || "Pieza")}</span>
+        ${item.status ? `<span class="badge status">${esc(item.status)}</span>` : ""}
+      </span>
+      <span class="meta">
+        <h2>${esc(item.title || "Sin título")}</h2>
+        <p>${esc(item.caption || item.notes || "")}</p>
+        <span class="meta-row"><span>${esc(item.project || "Personal")}</span><span>${esc(fmtDate(item.created_at))}</span></span>
+      </span>
+    </button>`).join("");
+  const isEmpty = items.length === 0;
+  $("empty").hidden = !isEmpty;
+  $("grid").hidden = isEmpty;
+  if (isEmpty && state.items.length) {
+    $("empty-title").textContent = "Nada con esos filtros";
+    $("empty-text").textContent = "Prueba con otra búsqueda o limpia los filtros para volver a ver todo el archivo.";
+    $("empty-prompt").hidden = true;
+  } else if (isEmpty) {
+    $("empty-title").textContent = "Todavía no hay piezas";
+    $("empty-text").textContent = "Pídeme una imagen, un vídeo o una pieza para redes sociales y la publicaré aquí, con su copy, sus hashtags y el archivo listo para descargar.";
+    $("empty-prompt").hidden = false;
+  }
+  document.querySelectorAll(".card").forEach(card => card.addEventListener("click", () => openDetail(card.dataset.id, true)));
+}
+function toast(message) {
+  const el = $("toast"); el.textContent = message; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2200);
+}
+async function copyText(text, message) {
+  try { await navigator.clipboard.writeText(text); toast(message); }
+  catch { toast("No se pudo copiar automáticamente"); }
+}
+function openDetail(id, pushUrl = false) {
+  const item = state.items.find(x => x.id === id);
+  if (!item) return;
+  $("detail-media").innerHTML = mediaHtml(item, true);
+  $("detail-kicker").textContent = [TYPE_LABEL[item.type] || item.type, item.project, item.status, fmtDate(item.created_at)].filter(Boolean).join(" · ");
+  $("detail-title").textContent = item.title || "Sin título";
+  $("detail-caption").textContent = item.caption || "";
+  const tags = [...(item.tags || []), ...(item.hashtags || [])];
+  $("detail-tags").innerHTML = tags.map(tag => `<span class="tag">${esc(tag)}</span>`).join("");
+  const files = item.files || [];
+  $("detail-actions").innerHTML = files.map((file, i) =>
+    `<a class="btn ${i ? "secondary" : ""}" href="${esc(safeUrl(file.src))}" download>Descargar${files.length > 1 ? " " + (i + 1) : ""}</a>`
+  ).join("") + (item.caption || (item.hashtags || []).length
+    ? `<button class="btn secondary" id="copy-caption">Copiar copy + hashtags</button>` : "");
+  const copyBtn = $("copy-caption");
+  if (copyBtn) copyBtn.addEventListener("click", () =>
+    copyText([item.caption || "", (item.hashtags || []).join(" ")].filter(Boolean).join("\n\n"), "Copy copiado"));
+  const promptText = [item.prompt, item.notes].filter(Boolean).join("\n\n");
+  $("detail-prompt-wrap").hidden = !promptText;
+  $("detail-prompt").textContent = promptText;
+  if (pushUrl) history.replaceState(null, "", `?pieza=${encodeURIComponent(id)}`);
+  const dialog = $("detail");
+  if (!dialog.open) dialog.showModal();
+}
+function closeDetail() {
+  $("detail").close();
+  history.replaceState(null, "", location.pathname);
+}
+$("close").addEventListener("click", closeDetail);
+$("detail").addEventListener("click", (event) => { if (event.target === $("detail")) closeDetail(); });
+$("search").addEventListener("input", e => { state.query = e.target.value; render(); });
+$("project").addEventListener("change", e => { state.project = e.target.value; render(); });
+$("status").addEventListener("change", e => { state.status = e.target.value; render(); });
+$("type-chips").innerHTML = TYPES.map(([value,label]) =>
+  `<button class="chip ${value === "" ? "active" : ""}" data-type="${value}">${label}</button>`).join("");
+document.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => {
+  state.type = chip.dataset.type;
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === chip));
+  render();
+}));
+
+fetch("data/catalog.json", {cache:"no-store"})
+  .then(r => { if (!r.ok) throw new Error("catalog"); return r.json(); })
+  .then(catalog => {
+    state.items = Array.isArray(catalog.items) ? catalog.items : [];
+    $("stat-items").textContent = state.items.length;
+    const projects = [...new Set(state.items.map(i => i.project).filter(Boolean))].sort();
+    $("stat-projects").textContent = projects.length;
+    $("stat-updated").textContent = catalog.updated_at ? fmtDate(catalog.updated_at).replace(/ de /g, " ") : "—";
+    $("project").insertAdjacentHTML("beforeend", projects.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join(""));
+    render();
+    const wanted = new URLSearchParams(location.search).get("pieza");
+    if (wanted) openDetail(wanted);
+  })
+  .catch(() => {
+    $("count").textContent = "No se pudo cargar el catálogo";
+    $("empty").hidden = false;
+    $("empty-title").textContent = "Archivo no disponible";
+    $("empty-text").textContent = "El catálogo no ha cargado. Recarga la página dentro de unos segundos.";
+    $("empty-prompt").hidden = true;
+  });
+</script>
+</body>
+</html>
