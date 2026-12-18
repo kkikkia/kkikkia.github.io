@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1536" viewBox="0 0 1024 1536">
+<defs>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f8f2e7"/><stop offset="1" stop-color="#eee4d3"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#f45b2b"/><stop offset=".72" stop-color="#d83219"/><stop offset="1" stop-color="#a91e16"/></radialGradient>
+ <linearGradient id="goat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaf0"/><stop offset=".55" stop-color="#e8d8bf"/><stop offset="1" stop-color="#c9ad8d"/></linearGradient>
+ <linearGradient id="flame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f77b35"/><stop offset="1" stop-color="#b92319"/></linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .13 0"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+ <clipPath id="disc"><circle cx="512" cy="790" r="330"/></clipPath>
+</defs>
+<rect width="1024" height="1536" fill="url(#paper)"/>
+<rect width="1024" height="1536" filter="url(#grain)" opacity=".22"/>
+<g fill="#201d19" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">
+ <text x="512" y="146" font-size="32" letter-spacing="13">MERRY</text>
+ <text x="512" y="224" font-size="72" font-weight="500" letter-spacing="13">CHRISTMAS</text>
+ <text x="512" y="286" font-size="23" letter-spacing="8">AND A HAPPY NEW YEAR</text>
+</g>
+<circle cx="512" cy="790" r="330" fill="url(#sun)"/>
+<g clip-path="url(#disc)" opacity=".7" fill="none" stroke="#f88b4a">
+ <path d="M140 1070 C290 930 260 780 390 670 C480 590 540 580 650 620" stroke-width="3"/>
+ <path d="M170 1120 C340 970 300 840 440 710 C540 620 620 620 760 675" stroke-width="2"/>
+ <path d="M250 1150 C400 1000 390 880 500 780 C600 690 690 690 830 750" stroke-width="2"/>
+</g>
+<ellipse cx="515" cy="1212" rx="270" ry="42" fill="#6c281a" opacity=".16" filter="url(#shadow)"/>
+<!-- stylised flame-like paper-cut ribbons -->
+<path d="M132 1186 C235 1062 209 984 274 894 C292 969 341 1020 390 1061 C355 944 399 845 466 766 C455 899 520 964 575 1015 C563 908 632 820 719 760 C677 900 717 1001 801 1082 C719 1074 660 1134 630 1246 L330 1300Z" fill="url(#flame)"/>
+<path d="M188 1192 C305 1107 300 1040 342 966 C358 1064 426 1112 492 1146 C463 1044 514 954 579 893 C552 1004 604 1086 665 1138 C626 1169 607 1220 599 1273 L300 1280Z" fill="#f3a05b" opacity=".92"/>
+<!-- goat shadow -->
+<path d="M340 1190 C380 1080 395 965 451 860 C490 785 563 733 642 728 C711 723 757 764 771 819 C786 872 761 911 718 931 C687 946 678 972 696 1001 C711 1025 742 1043 770 1046 C748 1082 697 1100 646 1095 C611 1092 587 1074 572 1052 C559 1112 568 1168 602 1221Z" fill="#8f281c" opacity=".24" transform="translate(15 18)"/>
+<!-- body and neck -->
+<path d="M347 1216 C374 1127 386 1036 425 951 C462 871 524 823 594 811 C652 800 698 819 723 860 C744 895 733 927 704 947 C679 964 671 987 683 1015 C695 1042 728 1064 767 1067 C739 1104 691 1118 645 1105 C612 1096 588 1078 573 1054 C558 1120 574 1184 610 1241Z" fill="url(#goat)"/>
+<!-- head -->
+<path d="M581 838 C606 790 659 772 710 790 C753 805 778 840 773 876 C769 909 741 927 709 931 C680 935 658 955 650 982 C626 967 608 941 601 912 C580 890 570 863 581 838Z" fill="#f7eddd"/>
+<!-- muzzle -->
+<path d="M708 874 C750 871 790 887 812 913 C789 936 755 944 716 933 C691 926 677 907 681 891Z" fill="#e9d8c0"/>
+<!-- ear -->
+<path d="M627 837 C579 805 548 803 518 820 C544 856 582 872 621 866Z" fill="#e6d3b9"/>
+<path d="M611 841 L552 825 L608 858Z" fill="#b87961" opacity=".65"/>
+<!-- sweeping horns -->
+<path d="M658 806 C648 743 612 689 560 667 C498 641 435 671 405 720 C452 694 494 698 531 722 C572 748 593 784 594 830 C613 814 636 806 658 806Z" fill="#d9c4a4"/>
+<path d="M657 806 C648 744 614 693 564 674 C514 655 463 674 435 704 C478 688 517 697 549 721 C586 750 604 787 604 824Z" fill="#f8f0e2"/>
+<path d="M682 810 C684 758 713 711 760 696 C808 681 850 709 869 746 C834 727 800 733 776 754 C749 778 740 805 744 833Z" fill="#d7c09e"/>
+<path d="M687 807 C695 762 722 724 760 711 C796 699 830 716 849 740 C815 728 787 742 767 761 C748 780 740 803 744 828Z" fill="#f8f0e2"/>
+<!-- face details -->
+<path d="M726 861 Q741 870 757 864" fill="none" stroke="#342720" stroke-width="6" stroke-linecap="round"/>
+<path d="M793 912 Q806 917 815 912" fill="none" stroke="#6b3828" stroke-width="5" stroke-linecap="round"/>
+<path d="M708 937 C719 969 718 1002 705 1028" fill="none" stroke="#d4b99a" stroke-width="9" stroke-linecap="round"/>
+<path d="M685 1017 C701 1043 725 1055 751 1057" fill="none" stroke="#f8f0e2" stroke-width="14" stroke-linecap="round"/>
+<!-- chest and paper layers -->
+<path d="M455 1052 C474 1100 491 1154 480 1225 L408 1252 C430 1180 425 1116 455 1052Z" fill="#e0c9a9" opacity=".8"/>
+<path d="M512 1090 C547 1143 558 1190 555 1256" fill="none" stroke="#fff9ee" stroke-width="16" opacity=".65"/>
+<path d="M352 1230 C450 1275 566 1280 676 1240" fill="none" stroke="#a72b1b" stroke-width="3" opacity=".45"/>
+<g fill="#201d19" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">
+ <text x="512" y="1400" font-size="24" letter-spacing="8">YEAR OF THE</text>
+ <text x="512" y="1450" font-size="38" letter-spacing="7"><tspan fill="#b82b1d">FIRE</tspan><tspan> GOAT · 2027</tspan></text>
+</g>
+<rect x="36" y="36" width="952" height="1464" fill="none" stroke="#cfc2ae" stroke-width="1"/>
+</svg>
