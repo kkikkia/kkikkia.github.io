@@ -1,6 +1,38 @@
 {
   "items": [
     {
+      "id": "2026-12-18-proyecto-personal-fire-goat-2027",
+      "title": "Christmas 2027 · Año de la Cabra de Fuego",
+      "type": "imagen",
+      "project": "Proyecto Personal",
+      "status": "borrador",
+      "created_at": "2026-12-18",
+      "cover": "media/2026-12/proyecto-personal-fire-goat-2027.svg",
+      "files": [
+        {
+          "src": "media/2026-12/proyecto-personal-fire-goat-2027.svg",
+          "kind": "imagen"
+        }
+      ],
+      "caption": "Christmas editorial inspirado en el Año de la Cabra de Fuego de 2027. Una composición minimalista en papel crema, rojo fuego y una cabra escultórica de estética paper-cut.",
+      "hashtags": [
+        "#Christmas2027",
+        "#YearOfTheFireGoat",
+        "#FireGoat",
+        "#DiseñoEditorial"
+      ],
+      "tags": [
+        "christmas",
+        "2027",
+        "año chino",
+        "cabra de fuego",
+        "diseño editorial",
+        "poster"
+      ],
+      "prompt": "Póster navideño editorial minimalista inspirado en el Año de la Cabra de Fuego: papel crema texturizado, tipografía sans serif espaciada, gran sol rojo bermellón, cabra escultórica marfil y formas curvas que evocan llamas.",
+      "notes": "Arte vertical 2:3 en SVG vectorial, adaptable a impresión y formatos digitales."
+    },
+    {
       "id": "2026-12-18-christmas-navidad-editorial",
       "title": "Christmas navideño editorial",
       "type": "imagen",
