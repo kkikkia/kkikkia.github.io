@@ -1,6 +1,38 @@
 {
   "items": [
     {
+      "id": "2026-12-23-paw-primer-aniversario-tarta",
+      "title": "Primer aniversario: la tarta PAW",
+      "type": "reel",
+      "project": "PAW Estética",
+      "status": "borrador",
+      "created_at": "2026-12-23",
+      "cover": "media/2026-12/paw-primer-aniversario-tarta-cover.jpg.b64",
+      "files": [
+        {
+          "src": "media/2026-12/paw-primer-aniversario-tarta.mp4.b64",
+          "kind": "video"
+        }
+      ],
+      "caption": "Un año de PAW. 🎂✨\n\nNuestra flor se convierte en tarta para soplar la primera vela: gracias por cada cita, cada diseño y cada momento compartido.\n\nEsto acaba de empezar. 💅",
+      "hashtags": [
+        "#PAWEstética",
+        "#PrimerAniversario",
+        "#UñasMálaga",
+        "#ManicuraMálaga",
+        "#NailArt"
+      ],
+      "tags": [
+        "aniversario",
+        "tarta",
+        "logosímbolo",
+        "motion",
+        "stories"
+      ],
+      "prompt": "Vídeo editorial realista vertical: el logosímbolo de PAW como tarta clásica de nata con una vela simple encendida en el hueco de la estrella, soporte cerámico azul celeste, fondo rosa; cámara alejándose en un solo movimiento continuo.",
+      "notes": "Prueba en borrador para el primer aniversario (hacia febrero de 2027). Vídeo vertical 9:16, 10 s, sin audio, montado como motion sobre el fotograma fotográfico aprobado porque el límite semanal de generación de vídeo estaba agotado el 2026-12-23; regenerar como toma real con llama viva cuando se restablezca. Máster 1080×1920 en el proyecto de vídeo; copia web comprimida 720×1280."
+    },
+    {
       "id": "2026-12-18-rolashes-tu-mirada-protagonista",
       "title": "Tu mirada, protagonista",
       "type": "imagen",
@@ -667,5 +699,5 @@
     "Proyecto Personal",
     "Otros Proyectos"
   ],
-  "updated_at": "2026-12-18"
+  "updated_at": "2026-12-23"
 }
